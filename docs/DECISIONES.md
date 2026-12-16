@@ -855,7 +855,7 @@ Todo se lee en la **cabeza de `run/<id>`**, no en `base_sha`, para que una tarea
 - Con `PUBLIC_DEMO_LOGIN=1`, `/login` muestra `DEMO_USER` y `DEMO_PASSWORD` y un botón «Rellenar credenciales». Se lee en el build.
 - Fuera de los buscadores: `robots.txt` con `Disallow: /`, `noindex, nofollow` en los metadatos y la cabecera `X-Robots-Tag` en el proxy.
 - En el login, un campo trampa fuera de la pantalla y un tiempo mínimo de 1,5 s desde la hidratación (`src/server/bot.ts`).
-- Vercel BotID (Basic, gratuito) en el login, en `createRun` y en `runAction`. Solo funciona en Vercel: en local, en el E2E y si la comprobación falla, la petición pasa.
+- Vercel BotID (Basic, gratuito) en el login, en `createRun` y en `runAction`. Solo funciona en Vercel: el cliente y la comprobación se activan con `VERCEL=1`, que el E2E vacía. Si la comprobación falla, la petición pasa.
 - El límite real lo ponen las variables: `RUNS_PER_DAY` bajo y el límite de gasto del workspace de Anthropic.
 
 **Consecuencias:**

@@ -74,5 +74,8 @@ export function serverEnv(): Record<string, string> {
     ANTHROPIC_API_KEY: "",
     BLOB_STORE_ID: "",
     VERCEL_OIDC_TOKEN: "",
+    // `vercel env pull` leaves VERCEL=1 in .env.local, which turns on BotID
+    // (D51); its script is a 404 outside Vercel and breaks the login.
+    VERCEL: "",
   };
 }
