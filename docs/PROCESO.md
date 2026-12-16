@@ -714,3 +714,20 @@ Cómo se ha construido este proyecto, sesión a sesión.
 - El README explica que las decisiones se tomaban en el Project y enlaza cada transcripción.
 
 **Resultado:** transcripciones del Project en [`docs/sesiones/`](./sesiones), intercaladas con las de Claude Code.
+
+## Sesión 20 · Demo pública para reclutadores (Claude Code) · 16/12/2026
+
+**Objetivo:** abrir el panel a cualquier reclutador con credenciales visibles en el login, sin dejarlo a merced de los bots (D51).
+
+**Cómo fue:**
+- Claude propuso tres capas: credenciales en el login, protección contra bots y límites de gasto. El humano las aceptó.
+- `/login` muestra las credenciales con `PUBLIC_DEMO_LOGIN=1` y un botón para rellenarlas. `robots.txt`, `noindex` y `X-Robots-Tag`. Campo trampa y tiempo mínimo en el login. Vercel BotID en el login, en la creación de runs y en las acciones del humano.
+- El humano preguntó por qué la Console de Anthropic no deja poner un límite a una clave: los límites de gasto van por workspace, no por clave, y el workspace por defecto no admite límites propios. Hay que crear un workspace para `crm-agents`, ponerle el límite y crear la clave ahí.
+- Lint, tipos, Prettier y Vitest en verde. Comprobado en local con el navegador: las credenciales y el botón aparecen, el login entra y el campo trampa lo bloquea.
+
+**Qué salió mal y qué se corrigió:**
+- React vacía el formulario tras cada envío, así que un campo oculto con la hora de hidratación llegaba vacío al segundo intento. La hora se añade al `FormData` al enviar.
+- El E2E no arranca: la contraseña de la rama `e2e` de Neon en `.env.e2e` ya no es válida («password authentication failed») y `/api/health` devuelve 503. No tiene que ver con este cambio. Queda pendiente renovar la cadena de conexión y repetir `pnpm e2e`.
+
+**Pendiente del humano:** en Vercel, `PUBLIC_DEMO_LOGIN=1`, las nuevas `DEMO_USER` y `DEMO_PASSWORD` y un `RUNS_PER_DAY` bajo, y redesplegar. En Anthropic, el workspace con límite de gasto y su clave en `ANTHROPIC_API_KEY`.
+

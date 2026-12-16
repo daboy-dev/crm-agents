@@ -61,6 +61,7 @@ export function serverEnv(): Record<string, string> {
     AUTH_SECRET: E2E_AUTH_SECRET,
     DEMO_USER: E2E_USER,
     DEMO_PASSWORD: E2E_PASSWORD,
+    PUBLIC_DEMO_LOGIN: "1",
     LLM_PROVIDER: "mock",
     LLM_PROVIDER_ORCHESTRATOR: "mock",
     LLM_PROVIDER_DEVELOP: "mock",

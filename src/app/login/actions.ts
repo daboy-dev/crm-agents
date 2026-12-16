@@ -9,6 +9,7 @@ import {
   getAuthSecret,
   safeEqual,
 } from "@/server/auth";
+import { isBotRequest, looksAutomated } from "@/server/bot";
 
 export type LoginState = { error: string | null; user: string };
 
@@ -18,6 +19,14 @@ export async function login(
 ): Promise<LoginState> {
   const secret = getAuthSecret();
   const user = String(formData.get("user") ?? "");
+  // D51: the credentials are public, so stop bots before checking them.
+  if (looksAutomated(formData) || (await isBotRequest())) {
+    return {
+      error:
+        "No hemos podido verificar el acceso. Espera un momento y vuelve a intentarlo.",
+      user,
+    };
+  }
   const password = String(formData.get("password") ?? "");
   const expectedUser = process.env.DEMO_USER ?? "";
   const expectedPassword = process.env.DEMO_PASSWORD ?? "";
