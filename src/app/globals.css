@@ -109,6 +109,26 @@ button.secondary {
   margin: 0;
 }
 
+.demo-access {
+  margin: 1.5rem 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--foreground) 20%, transparent);
+  border-radius: 0.5rem;
+}
+
+.demo-access p {
+  margin: 0 0 0.5rem;
+}
+
+/* Honeypot of the login (D51): off screen, not display:none, so naive bots fill it. */
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 /* --- /pipeline --- */
 
 .page {

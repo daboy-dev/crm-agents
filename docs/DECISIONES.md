@@ -845,3 +845,22 @@ Todo se lee en la **cabeza de `run/<id>`**, no en `base_sha`, para que una tarea
 - Con un solo run activo (D11), los merges van de uno en uno y no chocan entre sí.
 - La regresión con los JSON de `e2e/criteria/` (D38), `pr-check` y la CI protegen `master`. Si algo se cuela, se revierte el squash a mano.
 - `master` acumula las funciones que piden los evaluadores. Cada sugerencia de la portada se marca como «ya fusionada» en cuanto se usa (D48), así que la lista debe tener margen, y los evaluadores pueden escribir sus propias peticiones.
+
+## D51 · Demo pública con credenciales en el login
+**Fecha:** 16/12/2026 · **Estado:** aceptada
+
+**Contexto:** tras la entrega, el humano quiere que cualquier reclutador pueda probar el panel. Se mantiene el login, como paso deliberado, pero las credenciales se publican en la propia página. Con la contraseña a la vista, cualquier bot que la lea puede lanzar runs, y cada run gasta llamadas a Claude, despliegues de Vercel y ramas en `crm-demo`.
+
+**Decisión** (del humano, con la propuesta de Claude):
+- Con `PUBLIC_DEMO_LOGIN=1`, `/login` muestra `DEMO_USER` y `DEMO_PASSWORD` y un botón «Rellenar credenciales». Se lee en el build.
+- Fuera de los buscadores: `robots.txt` con `Disallow: /`, `noindex, nofollow` en los metadatos y la cabecera `X-Robots-Tag` en el proxy.
+- En el login, un campo trampa fuera de la pantalla y un tiempo mínimo de 1,5 s desde la hidratación (`src/server/bot.ts`).
+- Vercel BotID (Basic, gratuito) en el login, en `createRun` y en `runAction`. Solo funciona en Vercel: el cliente y la comprobación se activan con `VERCEL=1`, que el E2E vacía. Si la comprobación falla, la petición pasa.
+- El límite real lo ponen las variables: `RUNS_PER_DAY` bajo y el límite de gasto del workspace de Anthropic.
+
+**Consecuencias:**
+- Los rastreadores que respetan las reglas no indexan el panel. Los bots maliciosos sencillos se quedan en el login; los navegadores automatizados los frena BotID.
+- Un bot que pase todo gasta como mucho `RUNS_PER_DAY` runs al día y lo que permita el límite de Anthropic.
+- El proxy deja fuera de su `matcher` la ruta del script y del endpoint de BotID, que el login necesita antes de tener sesión.
+- El E2E entra con el botón «Rellenar credenciales» y espera el tiempo mínimo.
+

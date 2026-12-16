@@ -714,3 +714,21 @@ Cómo se ha construido este proyecto, sesión a sesión.
 - El README explica que las decisiones se tomaban en el Project y enlaza cada transcripción.
 
 **Resultado:** transcripciones del Project en [`docs/sesiones/`](./sesiones), intercaladas con las de Claude Code.
+
+## Sesión 20 · Demo pública para reclutadores (Claude Code) · 16/12/2026
+
+**Objetivo:** abrir el panel a cualquier reclutador con credenciales visibles en el login, sin dejarlo a merced de los bots (D51).
+
+**Cómo fue:**
+- Claude propuso tres capas: credenciales en el login, protección contra bots y límites de gasto. El humano las aceptó.
+- `/login` muestra las credenciales con `PUBLIC_DEMO_LOGIN=1` y un botón para rellenarlas. `robots.txt`, `noindex` y `X-Robots-Tag`. Campo trampa y tiempo mínimo en el login. Vercel BotID en el login, en la creación de runs y en las acciones del humano.
+- El humano preguntó por qué la Console de Anthropic no deja poner un límite a una clave: los límites de gasto van por workspace, no por clave, y el workspace por defecto no admite límites propios. Hay que crear un workspace para `crm-agents`, ponerle el límite y crear la clave ahí.
+- Lint, tipos, Prettier, Vitest y el E2E del panel (17/17) en verde. Comprobado en local con el navegador: las credenciales y el botón aparecen, el login entra y el campo trampa lo bloquea.
+
+**Qué salió mal y qué se corrigió:**
+- React vacía el formulario tras cada envío, así que un campo oculto con la hora de hidratación llegaba vacío al segundo intento. La hora se añade al `FormData` al enviar.
+- El E2E no arrancaba: la rama `e2e` de Neon ya no existía («password authentication failed» y `/api/health` en 503). Lo más probable es que se creara con borrado automático, que el asistente de Neon ofrece por defecto. El humano la volvió a crear desde `production` con los datos actuales y sin caducidad («Never»), y se aplicaron las migraciones.
+- Después, el login del E2E acababa en una página de error: el script de BotID es un 404 fuera de Vercel y el `fetch` protegido fallaba antes de llegar al servidor. Su cliente solo se activa con `VERCEL=1` en el build, pero `vercel env pull` deja esa variable en `.env.local`, así que el E2E la vacía como las demás claves.
+
+**Pendiente del humano:** en Vercel, `PUBLIC_DEMO_LOGIN=1`, las nuevas `DEMO_USER` y `DEMO_PASSWORD` y un `RUNS_PER_DAY` bajo, y redesplegar. En Anthropic, el workspace con límite de gasto y su clave en `ANTHROPIC_API_KEY`.
+

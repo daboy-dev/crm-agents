@@ -5,7 +5,7 @@ Prueba técnica para Speed Paradigm: tres agentes de IA (**Orquestador**, **Deve
 - **Panel (este repo):** <https://crm-agents.vercel.app>. Contiene el motor de runs, los agentes y la UI.
 - **CRM que modifican:** [`crm-demo`](https://github.com/daboy-dev/crm-demo), en producción en <https://crm-demo-daboy-dev.vercel.app>.
 
-Las credenciales del usuario de prueba se entregan aparte. No están en el repo.
+Las credenciales del usuario de prueba aparecen en la propia página de login. No están en el repo.
 
 ![Run #29 en el panel: petición, plan aprobado, bucle entre Develop y Testing y aprobación final](./docs/img/run.gif)
 

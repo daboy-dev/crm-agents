@@ -32,6 +32,7 @@ import {
   type RunView,
 } from "@/server/runs/human";
 import { appendEvent, type EventDraft } from "@/server/runs/store";
+import { isBotRequest } from "@/server/bot";
 import { currentUser } from "@/server/session";
 
 export type FormState = {
@@ -45,6 +46,12 @@ async function requireUser(): Promise<string> {
   if (!user) throw new Error("unauthorized");
   return user;
 }
+
+/** D51: these actions spend LLM calls and touch crm-demo. */
+const BOT_ERROR: FormState = {
+  error:
+    "No hemos podido verificar que eres una persona. Recarga la página y vuelve a intentarlo.",
+};
 
 const newRunSchema = z.object({
   request: z
@@ -67,6 +74,7 @@ export async function createRun(
   formData: FormData,
 ): Promise<FormState> {
   await requireUser();
+  if (await isBotRequest()) return BOT_ERROR;
   const providers = providersForNewRun();
   const mock = usesMockScenario(providers);
   const parsed = newRunSchema.safeParse({
@@ -149,6 +157,7 @@ export async function runAction(
   formData: FormData,
 ): Promise<FormState> {
   await requireUser();
+  if (await isBotRequest()) return BOT_ERROR;
   const parsed = actionSchema.safeParse({
     runId: formData.get("runId"),
     action: formData.get("action"),

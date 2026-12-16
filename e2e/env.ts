@@ -61,6 +61,7 @@ export function serverEnv(): Record<string, string> {
     AUTH_SECRET: E2E_AUTH_SECRET,
     DEMO_USER: E2E_USER,
     DEMO_PASSWORD: E2E_PASSWORD,
+    PUBLIC_DEMO_LOGIN: "1",
     LLM_PROVIDER: "mock",
     LLM_PROVIDER_ORCHESTRATOR: "mock",
     LLM_PROVIDER_DEVELOP: "mock",
@@ -73,5 +74,8 @@ export function serverEnv(): Record<string, string> {
     ANTHROPIC_API_KEY: "",
     BLOB_STORE_ID: "",
     VERCEL_OIDC_TOKEN: "",
+    // `vercel env pull` leaves VERCEL=1 in .env.local, which turns on BotID
+    // (D51); its script is a 404 outside Vercel and breaks the login.
+    VERCEL: "",
   };
 }
